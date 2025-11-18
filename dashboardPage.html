@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="light-mode">
+    <header class="navbar">
+        <div class="logo">MyBank</div>
+
+        <nav class="nav-links">
+            <a href="dashboardPage.html">Dashboard</a>
+            <a href="transactions.html">Transactions</a>
+        </nav>
+
+        <div class="dropdown">
+            <div class="profile-toggle">
+                <img src="assets/profile.jpg" alt="Profile Picture" />
+                <span>John Doe ▼</span>
+            </div>
+            <div class="dropdown-menu">
+                <a href="#">My Profile</a>
+                <a href="#">Settings</a>
+                <a href="#">Log out</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-main-content">
+        <div class="main-dashboard-layout">
+            <div class="left-column-content">
+                <div class="dashboard-section-insert">
+                    <div class="total-balance-section">
+                        <div class="total-balance-header">
+                            <span class="total-balance-text">სულ ხელმისაწვდომი თანხა</span>
+                            <div class="header-icons">
+                                <i class="fas fa-eye"></i>
+                                <i class="fas fa-cog"></i>
+                                <div class="theme-toggle" onclick="document.body.classList.toggle('dark-mode'); document.body.classList.toggle('light-mode');">
+                                    <i class="fas fa-moon light-icon"></i>
+                                    <i class="fas fa-sun dark-icon"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="total-balance-amount">
+                            498.90 <span>₾</span>
+                        </div>
+                    </div>
+
+                    <div class="account-list-header">
+                        <div class="header-label">სახელი</div>
+                        <div class="header-label currency-label">ვალუტა</div>
+                        <div class="header-label amount-label">თანხა</div>
+                    </div>
+
+                    <div class="account-list">
+                        <div class="account-item">
+                            <div class="account-info">
+                                <img src="./assets/images/mastercard-3.svg" alt="Card Icon" class="account-icon">
+                                <span class="account-name">უნივერსალური ანგარიში</span>
+                            </div>
+                            <div class="currency-options">
+                                <div class="currency-btn active">₾</div>
+                                <div class="currency-btn">$</div>
+                                <div class="currency-btn">€</div>
+                                <div class="currency-btn">£</div>
+                            </div>
+                            <div class="account-balance">491.39 <span>₾</span></div>
+                        </div>
+
+                        <div class="account-item">
+                            <div class="account-info">
+                                <img src="assets/images/amex.svg" alt="Card Icon" class="account-icon">
+                                <span class="account-name">უნივერსალური ანგარიში</span>
+                            </div>
+                            <div class="currency-options">
+                                <div class="currency-btn active">₾</div>
+                                <div class="currency-btn">$</div>
+                                <div class="currency-btn">€</div>
+                                <div class="currency-btn">£</div>
+                            </div>
+                            <div class="account-balance">1.20 <span>₾</span></div>
+                        </div>
+
+                        <div class="account-item">
+                            <div class="account-info">
+                                <img src="https://placehold.co/40x40/f0f0f0/333?text=Card" alt="Card Icon">
+                                <span class="account-name">უნივერსალური ანგარიში</span>
+                            </div>
+                            <div class="currency-options">
+                                <div class="currency-btn active">₾</div>
+                                <div class="currency-btn">$</div>
+                                <div class="currency-btn">€</div>
+                                <div class="currency-btn">£</div>
+                            </div>
+                            <div class="account-balance">6.31 <span>₾</span></div>
+                        </div>
+                    </div>
+
+                    <div class="view-all-link">
+                        <a href="#">ყველას ნახვა <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </div>
+
+                <section class="accounts-original-section">
+                    <h2>Your Accounts</h2>
+                    <div class="card-list">
+                        <div class="card">
+                            <h3>Savings Account</h3>
+                            <p class="balance">€3,250.00</p>
+                        </div>
+                        <div class="card">
+                            <h3>Checking Account</h3>
+                            <p class="balance">€1,280.55</p>
+                        </div>
+                        <div class="card">
+                            <h3>Business Account</h3>
+                            <p class="balance">€9,140.75</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="right-column-content">
+                <div class="right-column-card currency-exchange-card">
+                    <h3>ვალუტის კონვერტაცია</h3>
+                    <div class="currency-list">
+                        <div class="currency-item">
+                            <img src="https://flagcdn.com/w20/us.png" alt="USD Flag" class="currency-flag">
+                            <span class="currency-code">USD</span>
+                            <span class="currency-rate">2,7160</span>
+                            <span class="rate-change negative">
+                                <i class="fas fa-caret-down"></i> 0.0014
+                            </span>
+                        </div>
+                        <div class="currency-item">
+                            <img src="https://flagcdn.com/w20/eu.png" alt="EUR Flag" class="currency-flag">
+                            <span class="currency-code">EUR</span>
+                            <span class="currency-rate">3,1753</span>
+                            <span class="rate-change negative">
+                                <i class="fas fa-caret-down"></i> 0.0122
+                            </span>
+                        </div>
+                        <div class="currency-item">
+                            <img src="https://flagcdn.com/w20/gb.png" alt="GBP Flag" class="currency-flag">
+                            <span class="currency-code">GBP</span>
+                            <span class="currency-rate">3,6772</span>
+                            <span class="rate-change negative">
+                                <i class="fas fa-caret-down"></i> 0.0193
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right-column-card loyalty-program-card">
+                    <h3>ერთგული</h3>
+                    <div class="loyalty-content">
+                        <div class="loyalty-icon-container">
+                            <span class="loyalty-number">1</span>
+                            <i class="fas fa-heart loyalty-heart"></i>
+                        </div>
+                        <div class="loyalty-details">
+                            <p>ქულები: <span>0</span></p>
+                            <p class="loyalty-gel">0.00 GEL</p>
+                        </div>
+                    </div>
+                    <a href="#" class="loyalty-link">ერთგული შემოთავაზებები <i class="fas fa-chevron-right"></i></a>
+                </div>
+
+                <div class="right-column-card savings-deposit-card">
+                    <h3>საბანკო დეპოზიტი</h3>
+                    <div class="deposit-content">
+                        <div class="deposit-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <p class="deposit-amount">30.87 GEL <i class="fas fa-info-circle"></i></p>
+                    </div>
+                    <a href="#" class="deposit-link">დეპოზიტზე <i class="fas fa-chevron-right"></i></a>
+                </div>
+
+                <!-- ჩამატებულია -->
+                <div class="right-column-card savings-deposit-card">
+                    <h3>საპენსიო დანაზოგი</h3>
+                    <div class="deposit-content">
+                        <div class="deposit-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <p class="deposit-amount">189.21 GEL <i class="fas fa-info-circle"></i></p>
+                    </div>
+                    <a href="#" class="deposit-link">დეპოზიტზე <i class="fas fa-chevron-right"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <section class="spending">
+            <h2>Money Spent This Month</h2>
+            <div class="progress-bar">
+                <div class="progress" style="width: 65%;"></div>
+            </div>
+            <p>€975 of €1500 spent</p>
+        </section>
+    </main>
+</body>
+</html>

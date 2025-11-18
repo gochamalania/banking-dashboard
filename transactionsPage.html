@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Transaction Page</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar gradient-background">
+    <div class="logo"><a href="./dashboard.html">Bank</a></div>
+    <nav class="nav-links">
+      <a href="./dashboard.html">Dashboard</a>
+      <a href="./transaction.html">Transactions</a>
+    </nav>
+    <div class="dropdown" tabindex="0">
+      <div class="profile-toggle">
+        <img src="./assets/images/avatar.svg" alt="profile_image" />
+        <span>John Doe</span>
+      </div>
+      <div class="dropdown-menu">
+        <a href="#">My Profile</a>
+        <a href="#">Settings</a>
+        <a href="#">Log Out</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-container">
+    <div class="content-area">
+      <div class="transaction-table">
+        <div class="table-header">
+          <div class="header-cell date">Date</div>
+          <div class="header-cell description">Description/Details</div>
+          <div class="header-cell category">Category</div>
+          <div class="header-cell account">Account/Card</div>
+          <div class="header-cell amount">Amount</div>
+        </div>
+
+        <div class="date-group">
+          <div class="transaction-row">
+            <div class="cell date-cell">11 Jul 2025</div>
+            <div class="cell description-cell">თიბისი ბანკი MC ბარათებით გადახდა</div>
+            <div class="cell category-cell">
+              <span class="icon category-icon orange"></span> Other expenses
+            </div>
+            <div class="cell account-cell">GE91_00S9</div>
+            <div class="cell amount-cell negative">-155.51 USD</div>
+          </div>
+          <div class="transaction-row">
+            <div class="cell date-cell">10 Jul 2025</div>
+            <div class="cell description-cell">GOCHA MALANIA, პირადი გადარიცხვა</div>
+            <div class="cell category-cell">
+              <span class="icon category-icon lightblue"></span> Other incomes
+            </div>
+            <div class="cell account-cell">GE91_00S9</div>
+            <div class="cell amount-cell positive">+355.00 USD</div>
+          </div>
+          <div class="transaction-row">
+            <div class="cell date-cell">05 Jul 2025</div>
+            <div class="cell description-cell">TBCBank VISA ბარათით გატანა</div>
+            <div class="cell category-cell">
+              <span class="icon category-icon green"></span> Cash out
+            </div>
+            <div class="cell account-cell">GE91_00S9</div>
+            <div class="cell amount-cell negative">-70.00 GEL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="feedback-button">Feedback</div>
+  </div>
+</body>
+</html>

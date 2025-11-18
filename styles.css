@@ -1,0 +1,848 @@
+/* ============================
+   🌐 Base Styles & Resets
+============================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex; /* Flexbox for overall body layout */
+    flex-direction: column;
+    align-items: center; /* Center content horizontally */
+    transition: background-color 0.3s ease, color 0.3s ease;
+    /* Apply theme-dependent background and text color */
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* ============================
+   🎨 Theme Variables (Consistent Design System)
+============================ */
+:root {
+    /* Light Mode Defaults */
+    --background-color: #f0f2f5; /* Overall page background */
+    --card-background: #ffffff;
+    --text-color: #333333;
+    --secondary-text-color: #666666;
+    --border-color: #e0e0e0;
+    --primary-color: #007bff; /* General blue for links/accents */
+    --accent-color: #ff9800; /* Orange for specific highlights */
+    --icon-color: #888888;
+    --header-bg-light: #f8f8f8; /* Background for list headers */
+    --negative-change-color: #dc3545; /* Red for negative changes */
+    --positive-change-color: #28a745; /* Green for positive (if needed) */
+    --loyalty-blue: #0099e6; /* Specific blue for loyalty icon */
+    --loyalty-heart-color: #f44336; /* Red for loyalty heart */
+    --navbar-bg: #1e2a38;
+    --navbar-text: white;
+    --card-header-blue: #3e8ed0; /* Blue for "Your Accounts" card headers */
+}
+
+body.dark-mode {
+    --background-color: #2c2c2c;
+    --card-background: #3a3a3a;
+    --text-color: #f0f0f0;
+    --secondary-text-color: #b0b0b0;
+    --border-color: #4a4a4a;
+    --primary-color: #66b3ff;
+    --accent-color: #ffb74d;
+    --icon-color: #cccccc;
+    --header-bg-light: #333333;
+    --negative-change-color: #ff6b6b;
+    --positive-change-color: #66bb6a;
+    --loyalty-blue: #4fc3f7;
+    --loyalty-heart-color: #ef9a9a;
+    --navbar-bg: #1a1a1a;
+    --navbar-text: #f0f0f0;
+    --card-header-blue: #7cb1e0;
+}
+
+/* Hide one icon based on theme */
+body.light-mode .theme-toggle .dark-icon { display: none; }
+body.dark-mode .theme-toggle .light-icon { display: none; }
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-color); /* Uses theme variable */
+    margin-bottom: 0.8em;
+}
+
+p {
+    margin-bottom: 0.5em;
+}
+
+/* ============================
+   🔝 Navbar / Header
+============================ */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--navbar-bg);
+    color: var(--navbar-text);
+    padding: 1rem 2rem;
+    width: 100%; /* Ensure navbar spans full width */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--navbar-text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* ============================
+   👤 Profile Dropdown
+============================ */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.profile-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    color: var(--navbar-text); /* Ensure text color is theme-dependent */
+}
+
+.profile-toggle img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    background-color: var(--card-background); /* Uses theme variable */
+    border: 1px solid var(--border-color); /* Uses theme variable */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    min-width: 150px;
+    z-index: 10;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px;
+    color: var(--text-color); /* Uses theme variable */
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+    background-color: var(--header-bg-light); /* Uses a light background for hover */
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* ============================
+   🧱 Dashboard Main Content Wrapper
+============================ */
+.dashboard-main-content {
+    width: 100%;
+    max-width: 1200px; /* Max width for the whole dashboard area */
+    padding: 2rem;
+    display: flex;
+    flex-direction: column; /* Stacks sections vertically */
+    gap: 2rem; /* Gap between main sections like layout and spending */
+}
+
+/* --- Main Dashboard Layout (Flex Container for Left and Right Columns) --- */
+.main-dashboard-layout {
+    display: flex;
+    flex-direction: column; /* Default to column on small screens */
+    gap: 25px; /* Space between columns/sections */
+    width: 100%;
+    align-items: flex-start; /* Align items to the start (top) */
+}
+
+/* Common Card Styling for primary cards */
+.dashboard-section-insert,
+.right-column-card,
+.accounts-original-section, /* Apply card styling to this section too */
+.spending { /* Apply card styling to spending section */
+    background-color: var(--card-background);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 25px;
+    color: var(--text-color);
+    width: 100%; /* Ensure these sections take full width of their parent */
+}
+
+/* Remove duplicate shadow/padding for nested inserts if they are already cards */
+.dashboard-section-insert {
+    box-shadow: none; /* Only the parent (.left-column-content) should have the shadow */
+    padding: 25px; /* Keep padding */
+}
+
+.right-column-card {
+    margin-bottom: 0; /* Handled by flex gap in .right-column-content */
+}
+
+/* --- Left Column Content (Accounts Section - Georgian) --- */
+.left-column-content {
+    flex: 2; /* Allows it to grow and shrink, taking more space */
+    min-width: 300px; /* Minimum width before wrapping */
+    width: 100%; /* Take full width on small screens */
+    display: flex; /* Make it a flex container for its children (dashboard-section-insert and accounts-original-section) */
+    flex-direction: column; /* Stack its children vertically */
+    gap: 25px; /* Gap between the two account sections */
+}
+
+/* --- Total Balance Section --- */
+.total-balance-section {
+    margin-bottom: 25px;
+}
+
+.total-balance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.total-balance-text {
+    font-size: 0.95em;
+    color: var(--secondary-text-color);
+}
+
+.header-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.header-icons i {
+    color: var(--icon-color);
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.header-icons i:hover {
+    color: var(--primary-color);
+}
+
+.theme-toggle {
+    cursor: pointer;
+    font-size: 1.1em;
+    color: var(--icon-color);
+}
+
+.total-balance-amount {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.total-balance-amount span {
+    font-size: 0.8em;
+    font-weight: normal;
+}
+
+/* --- Account List Header (Georgian) --- */
+.account-list-header {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1fr;
+    gap: 10px;
+    padding: 12px 10px;
+    background-color: var(--header-bg-light);
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.9em;
+    color: var(--secondary-text-color);
+    margin-bottom: 15px;
+}
+
+.account-list-header .header-label {
+    text-align: left;
+}
+
+.account-list-header .currency-label {
+    text-align: center;
+}
+
+.account-list-header .amount-label {
+    text-align: right;
+}
+
+/* --- Account List Items (Georgian) --- */
+.account-list {
+    margin-bottom: 25px;
+}
+
+.account-item {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1fr;
+    gap: 10px;
+    align-items: center;
+    padding: 15px 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.account-item:last-child {
+    border-bottom: none;
+}
+
+.account-info {
+    display: flex;
+    align-items: center;
+}
+
+.account-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    margin-right: 12px;
+    object-fit: cover;
+    background-color: #f0f0f0;
+}
+
+.account-name {
+    font-size: 1em;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.currency-options {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.currency-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: var(--secondary-text-color);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.currency-btn.active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #ffffff;
+}
+
+.currency-btn:hover:not(.active) {
+    background-color: var(--border-color);
+}
+
+.account-balance {
+    font-size: 1.1em;
+    font-weight: bold;
+    text-align: right;
+    color: var(--text-color);
+}
+
+.account-balance span {
+    font-size: 0.8em;
+    font-weight: normal;
+}
+
+/* --- View All Link --- */
+.view-all-link {
+    text-align: center;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.view-all-link a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s ease;
+}
+
+.view-all-link a:hover {
+    color: var(--primary-color);
+}
+
+.view-all-link i {
+    font-size: 0.8em;
+}
+
+/* ============================
+   📊 Original Accounts Section
+============================ */
+/* This section now also uses the .card common styling for background, border-radius, etc. */
+.accounts-original-section {
+    /* Specific styles for this section if needed, otherwise it inherits from common card styling */
+    padding-top: 25px; /* Consistent with other card padding */
+}
+
+.accounts-original-section h2 {
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.card-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.card {
+    background-color: var(--card-background); /* Using theme variable */
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Lighter shadow for inner cards */
+    width: 250px;
+    transition: transform 0.2s ease;
+    border: 1px solid var(--border-color); /* Added border for definition */
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    color: var(--card-header-blue); /* Using theme variable */
+}
+
+.card .balance {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--text-color); /* Using theme variable */
+}
+
+/* --- Right Column Content (New Sections) --- */
+.right-column-content {
+    flex: 1; /* Allows it to grow and shrink */
+    min-width: 300px; /* Minimum width before wrapping */
+    width: 100%; /* Take full width on small screens */
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Gap between cards within the right column */
+}
+
+/* Currency Exchange Card */
+.currency-exchange-card h3 {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.currency-list .currency-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.currency-list .currency-item:last-child {
+    border-bottom: none;
+}
+
+.currency-flag {
+    width: 24px;
+    height: 18px;
+    margin-right: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.currency-code {
+    font-weight: bold;
+    margin-right: auto;
+    color: var(--text-color);
+}
+
+.currency-rate {
+    font-weight: bold;
+    margin-right: 10px;
+    color: var(--text-color);
+}
+
+.rate-change {
+    font-size: 0.9em;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.rate-change.negative {
+    color: var(--negative-change-color);
+}
+
+.rate-change i {
+    font-size: 0.8em;
+}
+
+/* Loyalty Program Card */
+.loyalty-program-card h3 {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.loyalty-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.loyalty-icon-container {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--loyalty-blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.loyalty-number {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: white;
+    position: absolute;
+    z-index: 1;
+}
+
+.loyalty-heart {
+    font-size: 2em;
+    color: var(--loyalty-heart-color);
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    z-index: 2;
+}
+
+.loyalty-details p {
+    font-size: 0.95em;
+    color: var(--secondary-text-color);
+    margin: 0;
+}
+
+.loyalty-details p span {
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.loyalty-gel {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--text-color) !important;
+    margin-top: 5px;
+}
+
+.loyalty-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s ease;
+}
+
+.loyalty-link:hover {
+    color: var(--accent-color);
+}
+
+/* Savings Deposit Card */
+.savings-deposit-card h3 {
+    font-size: 1.1em;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.deposit-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.deposit-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    background-color: var(--primary-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.deposit-icon i {
+    font-size: 1.8em;
+    color: white;
+}
+
+.deposit-amount {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.deposit-amount i {
+    font-size: 0.7em;
+    color: var(--secondary-text-color);
+}
+
+.deposit-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95em;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s ease;
+}
+
+.deposit-link:hover {
+    color: var(--accent-color);
+}
+
+/* ============================
+   📈 Spending Section
+============================ */
+/* This section now also uses the .card common styling for background, border-radius, etc. */
+.spending h2 {
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+.progress-bar {
+    background-color: var(--border-color);
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress {
+    height: 100%;
+    background-color: var(--card-header-blue);
+    width: 65%; /* Keeping your inline style as requested (no deletion/addition) */
+    transition: width 0.3s ease;
+}
+
+.spending p {
+    color: var(--secondary-text-color);
+}
+
+/* ============================
+   📱 Responsive Styles
+============================ */
+@media (min-width: 768px) {
+    .main-dashboard-layout {
+        flex-direction: row; /* Two columns on larger screens */
+    }
+
+    .left-column-content {
+        flex: 2; /* Left column takes more space */
+        /* max-width: 700px; /* Optional: uncomment to limit left column width */
+        flex-direction: column; /* Ensure children stack vertically */
+    }
+
+    .right-column-content {
+        flex: 1; /* Right column takes remaining space */
+        /* max-width: 400px; /* Optional: uncomment to limit right column width */
+        margin-left: 25px; /* Add margin between columns on desktop */
+    }
+
+    /* Account List (Georgian) adjustments for desktop */
+    .account-list-header {
+        display: grid; /* Show header on desktop */
+    }
+
+    .account-item {
+        grid-template-columns: 2fr 1.5fr 1fr; /* Desktop grid for account items */
+        border-bottom: 1px solid var(--border-color); /* Keep only bottom border */
+        border: none; /* Remove individual card borders (from mobile) */
+        border-radius: 0; /* Remove individual card border-radius (from mobile) */
+        box-shadow: none; /* Remove individual card shadows (from mobile) */
+        margin-bottom: 0; /* Remove individual card margins (from mobile) */
+    }
+    .account-item:last-child {
+        border-bottom: none;
+    }
+
+    .account-info {
+        margin-bottom: 0;
+    }
+
+    .currency-options {
+        justify-content: center; /* Center buttons on desktop */
+        margin-bottom: 0;
+    }
+
+    .account-balance {
+        text-align: right; /* Right align balance on desktop */
+    }
+
+    /* Original Accounts Section adjustments for desktop */
+    .accounts-original-section {
+        padding-top: 25px; /* Restore padding if it was removed by mobile styles */
+    }
+
+    .card-list {
+        flex-direction: row; /* Restore row for inner cards on desktop */
+    }
+
+    .card {
+        width: 250px; /* Restore desktop width */
+    }
+}
+
+/* --- Mobile Specific Styles (Applied up to 767px wide) --- */
+@media (max-width: 767px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 0.8rem 1rem;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 0.5rem;
+        width: 100%; /* Ensure links take full width */
+    }
+    .nav-links a {
+        padding: 0.5rem 0; /* Add some padding for easier tapping */
+    }
+
+    .dropdown {
+        width: 100%; /* Full width for better mobile tap target */
+        text-align: right; /* Align profile toggle to right */
+    }
+    .profile-toggle {
+        justify-content: flex-end; /* Push profile to right */
+    }
+    /* `profile-toggle span` will still be visible unless a smaller breakpoint hides it */
+    .dropdown-menu {
+        width: 100%; /* Full width dropdown on mobile */
+    }
+
+    .dashboard-main-content {
+        padding: 1rem; /* Less padding on very small screens */
+        gap: 1.5rem; /* Smaller gap between sections */
+    }
+
+    /* Main two-column layout will stack to column by default due to .main-dashboard-layout's flex-direction */
+
+    /* Specific adjustments for the left/right columns and their cards on mobile */
+    .dashboard-section-insert,
+    .right-column-card,
+    .spending,
+    .accounts-original-section { /* Apply mobile card padding to all sections */
+        padding: 15px; /* Less padding on very small screens */
+    }
+
+    .total-balance-amount {
+        font-size: 2em; /* Smaller on mobile */
+    }
+
+    /* Account List (Georgian) adjustments for mobile */
+    .account-list-header {
+        display: none; /* Hide account list header on small screens for cleaner layout */
+    }
+
+    .account-item {
+        grid-template-columns: 1fr; /* Stack items on mobile */
+        padding: 15px;
+        border: 1px solid var(--border-color); /* Add a border to make them look like individual cards */
+        border-radius: 8px;
+        margin-bottom: 10px; /* Add margin between stacked items */
+        box-shadow: 0 2px 5px rgba(0,0,0,0.03); /* Lighter shadow for individual items */
+    }
+
+    .account-item:last-child {
+        border-bottom: 1px solid var(--border-color); /* Ensure last item has a bottom border if it's acting as a card */
+        margin-bottom: 10px; /* Consistent margin */
+    }
+
+    .account-info {
+        margin-bottom: 10px;
+    }
+
+    .currency-options {
+        justify-content: flex-start; /* Align currency buttons to left */
+        margin-bottom: 10px;
+    }
+
+    .account-balance {
+        text-align: left; /* Align balance to left */
+    }
+
+    .currency-item {
+        flex-wrap: wrap; /* Allow currency items to wrap if needed */
+        justify-content: space-between; /* Distribute items better */
+    }
+    .currency-code {
+        flex-grow: 1; /* Allow currency code to take available space */
+        margin-right: 0;
+    }
+    .currency-rate {
+        margin-left: auto; /* Push rate to right */
+    }
+
+    /* Original Accounts Section adjustments for mobile */
+    .card-list {
+        flex-direction: column; /* Stack inner cards on mobile */
+    }
+
+    .card {
+        width: 100%; /* Make inner cards full width on mobile */
+    }
+}
+
+/* Very small screen adjustments */
+@media (max-width: 400px) {
+    .profile-toggle span {
+        display: none; /* Hide name on very small screens if space is tight */
+    }
+    .logo {
+        font-size: 1.2rem;
+    }
+}
